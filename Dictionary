@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
 var d = new Dictionary<string, int>(5);
 
 // add key and value
@@ -17,3 +21,9 @@ var val = from ele in d
 foreach (KeyValuePair<string, int> ele in val) {
    Console.WriteLine("{0} = {1}", ele.Key, ele.Value);
 }
+
+Output 
+------
+motorbike = 17
+car = 25
+bus = 28
