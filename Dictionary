@@ -1,0 +1,19 @@
+var d = new Dictionary<string, int>(5);
+
+// add key and value
+d.Add("car", 25);
+d.Add("bus", 28);
+d.Add("motorbike", 17);
+
+//Use orderby to order by values −
+var val = from ele in d
+          orderby ele.Value ascending
+          select ele;
+
+//We have set ascending above to sort the dictionary in ascending order. 
+//You can also use descending.
+//Display the values in ascending order −
+
+foreach (KeyValuePair<string, int> ele in val) {
+   Console.WriteLine("{0} = {1}", ele.Key, ele.Value);
+}
