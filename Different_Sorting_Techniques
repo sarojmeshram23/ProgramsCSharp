@@ -124,3 +124,164 @@ void selectionSort(int arr[], int n) {
         }
     }
 }
+
+Insertion Sort
+-----------------------------------------
+Insertion Sort is one of the simplest sorting algorithms. Most people use this algorithm subconsciously while arranging playing cards in their hands.
+The sequence (array) is divided into two parts: sorted part and unsorted part. In each iteration, one element from the unsorted part is moved to the correct position in the sorted part. After all the iterations, the entire array gets sorted.
+Insertion Sort is one of the fastest sorting algorithms for sorting very small input.
+
+Example
+Initial Array: 3, 4, 1, 6, 2, 5    //In each iteration, we will move one element from the unsorted part to its correct position in the sorted part. The sorted part is marked bold.
+
+Before first iteration:
+3, 4, 1, 6, 2, 5
+
+After iteration 1:
+3, 4, 1, 6, 2, 5
+
+After iteration 2:
+1, 3, 4, 6, 2, 5
+
+After iteration 3:
+1, 3, 4, 6, 2, 5
+
+After iteration 4:
+1, 2, 3, 4, 6, 5
+
+After iteration 5:
+1, 2, 3, 4, 5, 6
+
+void insertionSort(int arr[], int n) {
+    for (int i = 1; i < n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j = j - 1;
+        }
+
+        arr[j + 1] = key;
+    }
+}
+
+Quick Sort (divide-and-conquer algorithm)
+--------------------------------------------------------------------------------------------------
+Quick Sort is one of the most popular and efficient sorting algorithms. It is generally the default sorting algorithms in many programming languages (including C++ and Java).
+
+Even though the worst case time complexity of Quick Sort is O(n^2), it works at O(n log n) in most cases and is generally much faster than merge sort if implemented properly.
+
+Quicksort is a divide-and-conquer algorithm. It works by selecting a 'pivot' element from the array and partitioning the other elements into two sub-arrays, according to whether they are less than or greater than the pivot. The sub-arrays are then sorted recursively.
+
+Algorithm
+Step 1: Pick an element, called a pivot, from the array.
+Step 2: Partitioning: reorder the array so that all elements with values less than the pivot come before the pivot, while all elements with values greater than the pivot come after it (equal values can go either way). After this partitioning, the pivot is in its final position. This is called the partition operation.
+Step 3: Recursively apply the above steps to the sub-array of elements with smaller values and separately to the sub-array of elements with greater values.
+The base case of the recursion is arrays of size zero or one, which are in order by definition, so they never need to be sorted.
+
+There are multiple variants of quick sort depending on the choice of pivot. Some popular choices of pivots being:
+
+First element of the unsorted array
+Last element of the unsorted array
+Middle element of the unsorted array
+Random element from the unsorted array
+
+The choice of pivot determines the chances of the algorithm hitting the worst case for the given array.
+
+//Quick Sort Program
+int partition (int arr[], int low, int high) {
+    int pivot = arr[high];
+
+    int i = low - 1;
+
+    for (int j = low; j  < high; j++) {
+        if (arr[j] < pivot) {
+            i++;
+            swap(&arr[i], &arr[j]);
+        }
+    }
+
+    swap(&arr[i + 1], &arr[high]);
+    return i + 1;
+}
+
+void quickSortUtil(int arr[], int low, int high) {
+    if (low >= high) {
+        return;
+    }
+
+    int pivot = partition (arr, low, high);
+
+    quickSortUtil(arr, low, pivot - 1);
+    quickSortUtil(arr, pivot + 1, high);
+}
+
+void quickSort(int arr[], int n) {
+    quickSortUtil(arr, 0, n - 1);
+}
+
+Merge Sort
+--------------------------------------------------------------
+Merge Sort is also a Divide and Conquer algorithm similar to Quick Sort. The input array right into two parts in the middle. The two haves are then sorted recursively and then merged to create the sorted array.
+
+Algorithm:
+Sort the left half of the array
+Sort the right half of the array
+Merge both the halves of the array
+
+The base case of the recursion is arrays of size zero or one, which are in order by definition, so they never need to be sorted.
+Code
+C++
+void merge (int arr[], int left, int mid, int right) {
+    int sizeFirst = mid - left + 1;
+    int sizeSecond = right - mid;
+    
+    int firstArr[sizeFirst];
+    int secondArr[sizeSecond];
+    
+    for (int i = 0; i < sizeFirst; i++) {
+        firstArr[i] = arr[left + i];
+    }
+    for (int i = 0; i < sizeSecond; i++) {
+        secondArr[i] = arr[mid + 1 + i];
+    }
+    
+    int i = 0, j = 0, k = left;
+    
+    while (i < sizeFirst && j < sizeSecond) {
+        if (firstArr[i] < secondArr[j]) {
+            arr[k++] = firstArr[i++];
+        } else {
+            arr[k++] = secondArr[j++];
+        }
+    }
+    while (i < sizeFirst) {
+        arr[k++] = firstArr[i++];
+    }
+    while (j < sizeSecond) {
+        arr[k++] = secondArr[j++];
+    }
+}
+
+void mergeSortUtil(int arr[], int left, int right) {
+    if (left >= right) {
+        return;
+    }
+
+    int mid = left + (right - left)/2;
+
+    mergeSortUtil(arr, left, mid);
+    mergeSortUtil(arr, mid + 1, right);
+    
+    merge(arr, left, mid, right);
+}
+
+void mergeSort(int arr[], int n) {
+    mergeSortUtil(arr, 0, n - 1);
+}
+
+
+Referernces:
+https://workat.tech/problem-solving/tutorial/sorting-algorithms-quick-sort-merge-sort-dsa-tutorials-6j3h98lk6j2w
+
