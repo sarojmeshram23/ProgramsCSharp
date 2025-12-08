@@ -1,0 +1,60 @@
+/*
+    Write a function to decompress a compressed string and return the original string.
+    The function should:
+        1. Accept a compressed string as input.
+        2. Rebuild the original string by iterating through the compressed string and expanding each count-character pair.
+        3. You may use a stack to keep track of characters and their frequencies while decompressing the string.
+
+    For example:
+        1. Input: "3a4b3a"
+           Output: "aaabbbbaaa"
+        2. Input: "2a1b5c3a"
+           Output: "aabcccccaaa"
+        3. Input: "1a1b1c"
+           Output: "abc"
+
+    Constraints:
+        1. The input compressed string will be valid and consist of positive integers followed by lowercase alphabets.
+        2. The length of the original string will not exceed 10^5 characters.
+*/
+
+using System;
+using System.Text;
+
+public class Program
+{
+    public static void Main()
+    {
+        // Example test cases
+       /* Console.WriteLine("Test Case 1: Input: \"3a4b3a\" -> Output: " + DecompressString("3a4b3a"));
+        Console.WriteLine("Test Case 2: Input: \"2a1b5c3a\" -> Output: " + DecompressString("2a1b5c3a"));
+        Console.WriteLine("Test Case 3: Input: \"1a1b1c\" -> Output: " + DecompressString("1a1b1c"));
+        Console.WriteLine("Test Case 4: Input: \"\" -> Output: " + DecompressString("")); */
+		DecompressString("3a4b3a");
+    }
+
+    public static string DecompressString(string input)
+    {
+		for(int i = 0; i<input.Length; i++)
+		{
+			//Console.WriteLine(input[i]); // output 3 a 4 b 3 a
+			//Char.IsDigit() and Char.IsLetter()
+		    if(Char.IsDigit(input[i]))
+			{    
+				//Console.WriteLine(input[i]); //output  3 4 
+
+				//int val = Convert.ToInt32(input[i]);  //output 51 52 51  //Using int.Parse , Convert.ToInt32
+				int val = Convert.ToInt32(input[i].ToString()); //output 3 4 3 
+
+				char chr = input[i+1];
+				for(int j=0;j<val;j++)
+				{
+					Console.Write(chr + " ");
+				}
+				
+			}
+		}
+        // Write your code here to decompress the string.
+        return "";
+    }
+}
