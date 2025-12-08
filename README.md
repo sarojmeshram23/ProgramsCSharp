@@ -3,7 +3,7 @@
 https://dotnetfiddle.net/I5uqw2
 
 
-The most popular sorting algorithms are:
+The most popular sorting(5) algorithms are:
 Bubble Sort (swap elements)
 Selection Sort
 Insertion Sort
