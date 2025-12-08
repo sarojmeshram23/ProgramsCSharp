@@ -3,7 +3,7 @@ The most popular sorting algorithms are:
 Bubble Sort (swap elements)
 Selection Sort
 Insertion Sort
-Quick Sort (Pivot)
+Quick Sort (Pivot) - Fastest Algorithm
 Merge Sort
 
 Bubble Sort
@@ -231,8 +231,8 @@ Sort the right half of the array
 Merge both the halves of the array
 
 The base case of the recursion is arrays of size zero or one, which are in order by definition, so they never need to be sorted.
-Code
-C++
+
+//Code
 void merge (int arr[], int left, int mid, int right) {
     int sizeFirst = mid - left + 1;
     int sizeSecond = right - mid;
