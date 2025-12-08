@@ -1,6 +1,6 @@
 The most popular sorting algorithms are:
 
-Bubble Sort
+Bubble Sort (swap elements)
 Selection Sort
 Insertion Sort
 Quick Sort (Pivot)
