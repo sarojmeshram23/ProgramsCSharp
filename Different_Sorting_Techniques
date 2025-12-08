@@ -56,7 +56,8 @@ Fifth Iteration:
 1 2 3 4 5 6 7 8
 1 2 3 4 5 6 7 8
 1 2 3 4 5 6 7 8
-1 2 3 4 5 6 7 8
+
+//output - 1 2 3 4 5 6 7 8
 
 void bubbleSort(int arr[], int n) {
     bool swapped;
@@ -75,3 +76,42 @@ void bubbleSort(int arr[], int n) {
         }
     }
 }
+
+Selection Sort
+---------------------------------------------
+Selection Sort is one of the simplest sorting algorithms. It works by creating a sorted array by finding and adding the correct element in each iteration.
+
+The sequence (array) is divided into two parts: sorted part and unsorted part. In each iteration, pick the smallest element from the unsorted part, exchange it with the leftmost unsorted element and move the boundary by one place to include another element in the sorted part. After all the iterations, the entire array gets sorted.
+
+Example
+Initial Array: 3, 4, 1, 6, 2, 5
+
+In each iteration, we will move the smallest element from the unsorted part to the sorted part. The sorted part is marked bold.
+
+Before the first iteration:
+
+3, 4, 1, 6, 2, 5
+
+After iteration 1:
+
+1, 4, 3, 6, 2, 5
+
+After iteration 2:
+
+1, 2, 3, 6, 4, 5
+
+After iteration 3:
+
+1, 2, 3, 6, 4, 5
+
+After iteration 4:
+
+1, 2, 3, 4, 6, 5
+
+After iteration 5:
+
+1, 2, 3, 4, 5, 6
+
+After iteration 6:
+
+1, 2, 3, 4, 5, 6
